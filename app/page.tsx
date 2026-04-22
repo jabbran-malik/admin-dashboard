@@ -1,20 +1,32 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
 export default function Home() {
-  return (
-    <div className="grid grid-cols-3 gap-6">
-      <div className="bg-white p-6 rounded-xl shadow-md">
-        <h2 className="text-gray-500">Users</h2>
-        <p className="text-2xl font-bold text-gray-400">120</p>
-      </div>
+  const router = useRouter();
 
-      <div className="bg-white p-6 rounded-xl shadow-md">
-        <h2 className="text-gray-500">Products</h2>
-        <p className="text-2xl font-bold text-gray-400">80</p>
-      </div>
+  useEffect(() => {
+    const checkUser = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/auth/me", {
+          credentials: "include",
+        });
 
-      <div className="bg-white p-6 rounded-xl shadow-md">
-        <h2 className="text-gray-500">Orders</h2>
-        <p className="text-2xl font-bold text-gray-400">45</p>
-      </div>
-    </div>
-  )
+        if (!res.ok) {
+          router.push("/login");
+          return;
+        }
+
+        const user = await res.json();
+        
+      } catch (err) {
+        router.push("/login");
+      }
+    };
+
+    checkUser();
+  }, []);
+
+  return <div className="p-10">Dashboard ✅</div>;
 }
